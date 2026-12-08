@@ -6,11 +6,10 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 )
 
 func ReplyToFirstMessages() {
-	u := launcher.New().UserDataDir("~/.config/google-chrome").Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+	u := newLauncher().MustLaunch()
 
 	browser := rod.New().ControlURL(u).MustConnect()
 

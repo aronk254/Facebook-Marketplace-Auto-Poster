@@ -14,7 +14,6 @@ import (
 
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/input"
-	"github.com/go-rod/rod/lib/launcher"
 	"github.com/go-rod/rod/lib/proto"
 	"github.com/haron1996/fb/config"
 	"github.com/haron1996/fb/cookies"
@@ -39,7 +38,7 @@ func PostSingleItemToMarketplace() {
 	}
 
 	// Launch the browser with specific configurations
-	u := launcher.New().UserDataDir("~/.config/google-chrome").Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+	u := newLauncher().MustLaunch()
 
 	browser := rod.New().ControlURL(u).MustConnect()
 
@@ -62,9 +61,8 @@ func PostSingleItemToMarketplace() {
 
 	for _, entry := range entries {
 		// START LOGIN
-		dir := "~/.config/google-chrome"
 
-		u := launcher.New().UserDataDir(dir).Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+		u := newLauncher().MustLaunch()
 
 		browser := rod.New().ControlURL(u).MustConnect()
 

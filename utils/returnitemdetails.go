@@ -36,9 +36,9 @@ func ReturnItemDetails(subDir string, page *rod.Page, r *rand.Rand, imageFiles [
 			title = strings.TrimSpace(line[len("title:"):])
 		case strings.HasPrefix(line, "price:"):
 			price = strings.TrimSpace(line[len("price:"):])
-		case strings.HasPrefix(line, "category"):
+		case strings.HasPrefix(line, "category:"):
 			category = strings.ToLower(strings.TrimSpace(line[len("category:"):]))
-		case strings.HasPrefix(line, "condition"):
+		case strings.HasPrefix(line, "condition:"):
 			condition = strings.ToLower(strings.TrimSpace(line[len("condition:"):]))
 		case strings.HasPrefix(line, "description:"):
 			description = strings.TrimSpace(line[len("description:"):])
