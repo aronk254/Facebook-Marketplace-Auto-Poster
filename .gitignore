@@ -1,0 +1,7 @@
+# Secrets and session data: never commit these
+.env
+*.env
+!.env.example
+
+# Screenshots written by the bot (may show your account)
+*.png
