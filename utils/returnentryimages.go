@@ -5,6 +5,7 @@ import (
 	"math/rand"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 func ReturnEntryImages(subDir string, r *rand.Rand) ([]string, error) {
@@ -21,9 +22,11 @@ func ReturnEntryImages(subDir string, r *rand.Rand) ([]string, error) {
 	for _, subEntry := range subEntries {
 		if !subEntry.IsDir() {
 			filePath := filepath.Join(subDir, subEntry.Name())
-			ext := filepath.Ext(filePath)
-			// Check if the file is not a .txt or .md file
-			if ext != ".txt" && ext != ".md" {
+			// Only pick real images: ignoring .DS_Store, Thumbs.db, .json, etc.
+			// (the old check only skipped .txt and .md, so a stray hidden file
+			// broke the upload on macOS/Windows).
+			switch strings.ToLower(filepath.Ext(filePath)) {
+			case ".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif":
 				//fmt.Println("IMAGE:", filePath)
 				// Collect file paths to attach
 				imageFiles = append(imageFiles, filePath)
