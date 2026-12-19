@@ -5,13 +5,11 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 )
 
 func GoToListSingleItemPage() *rod.Page {
-	dir := "~/.config/google-chrome"
 
-	u := launcher.New().UserDataDir(dir).Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+	u := newLauncher().MustLaunch()
 
 	browser := rod.New().ControlURL(u).MustConnect()
 

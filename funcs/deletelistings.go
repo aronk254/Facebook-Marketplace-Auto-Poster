@@ -6,12 +6,11 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 )
 
 func DeleteListings() {
 
-	u := launcher.New().UserDataDir("~/.config/google-chrome").Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+	u := newLauncher().MustLaunch()
 
 	browser := rod.New().ControlURL(u).MustConnect()
 

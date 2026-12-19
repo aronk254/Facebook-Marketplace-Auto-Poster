@@ -3,19 +3,16 @@ package funcs
 import (
 	"fmt"
 	"log"
-	"os"
 
 	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/launcher"
 
 	"github.com/go-rod/rod/lib/proto"
 	"github.com/haron1996/fb/cookies"
 )
 
 func LoginToFacebook() (*rod.Browser, *rod.Page) {
-	dir := "~/.config/google-chrome"
 
-	u := launcher.New().UserDataDir(dir).Leakless(true).NoSandbox(true).Headless(true).MustLaunch()
+	u := newLauncher().MustLaunch()
 
 	browser := rod.New().ControlURL(u).MustConnect()
 
@@ -121,7 +118,7 @@ func LoginToFacebook() (*rod.Browser, *rod.Page) {
 		switch {
 		case pageHasLoginForm:
 			fmt.Println("Invalid or expired cookies 😞")
-			os.Exit(1)
+			return nil, nil
 		default:
 			fmt.Println("Log in complete 😊")
 			page.MustScreenshot("home.png")
