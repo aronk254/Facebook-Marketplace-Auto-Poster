@@ -90,3 +90,9 @@ WhatsApp: +254 701 416 017
 ✅ Support.
 
 If this project saves you time or helps your business, please give it a ⭐ thanks. 
+
+---
+
+✅ Secrets (important).
+
+Session cookies are read from environment variables (`FB_C_USER`, `FB_DATR`, `FB_FR`, `FB_PRESENCE`, `FB_SB`, `FB_WD`, `FB_XS`). Copy `.env.example` to `.env` and fill in your own values. `.env` is git-ignored: never commit it. Export the variables before running: `set -a; source .env; set +a; go run main.go`.
